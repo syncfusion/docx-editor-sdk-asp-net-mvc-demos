@@ -1,0 +1,550 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion></ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{9D06B672-AC99-4A11-8104-B4C0D5703B37}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>EJ2MVCSampleBrowser</RootNamespace>
+    <AssemblyName>EJ2MVCSampleBrowser</AssemblyName>
+    <TargetFrameworkVersion>v4.6.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp></NuGetPackageImportStamp>
+    <Use64BitIISExpress />
+    <TargetFrameworkProfile />
+    <Company>Syncfusion Inc</Company>
+    <Copyright>Copyright (c) 2001 - 2026 Syncfusion® Inc.</Copyright>
+    <Version>35.2.12</Version>
+    <AssemblyTitle>EJ2MVCSampleBrowser</AssemblyTitle>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;DEBUG;STAGING;$(SyncfusionLicensing)</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE;RELEASE;STAGING;$(SyncfusionLicensing)</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(STAGING)' != ''">
+    <DefineConstants>$(DefineConstants);STAGING</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime">
+      <HintPath>packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.Core, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.SignalR.Core.2.4.3\lib\net45\Microsoft.AspNet.SignalR.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.SignalR.SystemWeb, Version=2.4.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.AspNet.SignalR.SystemWeb.2.4.3\lib\net45\Microsoft.AspNet.SignalR.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=3.11.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.3.11.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=4.2.0.2, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.Owin.4.2.2\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=4.2.0.2, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.Owin.Host.SystemWeb.4.2.2\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=4.2.0.2, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.Owin.Security.4.2.2\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Telemetry">
+      <HintPath>packages\Syncfusion.Telemetry.35.2.12\lib\net462\Syncfusion.Telemetry.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Newtonsoft.Json.13.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Base">
+      <HintPath>packages\Syncfusion.AspNetMvc.Base.35.2.12\lib\net462\Syncfusion.AspNetMvc.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.DocumentEditor">
+      <HintPath>packages\Syncfusion.AspNetMvc.DocumentEditor.35.2.12\lib\net462\Syncfusion.AspNetMvc.DocumentEditor.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Buttons">
+      <HintPath>packages\Syncfusion.AspNetMvc.Buttons.35.2.12\lib\net462\Syncfusion.AspNetMvc.Buttons.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Popups">
+      <HintPath>packages\Syncfusion.AspNetMvc.Popups.35.2.12\lib\net462\Syncfusion.AspNetMvc.Popups.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.DropDowns">
+      <HintPath>packages\Syncfusion.AspNetMvc.DropDowns.35.2.12\lib\net462\Syncfusion.AspNetMvc.DropDowns.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.SplitButtons">
+      <HintPath>packages\Syncfusion.AspNetMvc.SplitButtons.35.2.12\lib\net462\Syncfusion.AspNetMvc.SplitButtons.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Notifications">
+      <HintPath>packages\Syncfusion.AspNetMvc.Notifications.35.2.12\lib\net462\Syncfusion.AspNetMvc.Notifications.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Lists">
+      <HintPath>packages\Syncfusion.AspNetMvc.Lists.35.2.12\lib\net462\Syncfusion.AspNetMvc.Lists.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Navigations">
+      <HintPath>packages\Syncfusion.AspNetMvc.Navigations.35.2.12\lib\net462\Syncfusion.AspNetMvc.Navigations.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Grid">
+      <HintPath>packages\Syncfusion.AspNetMvc.Grid.35.2.12\lib\net462\Syncfusion.AspNetMvc.Grid.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.AspNetMvc.Inputs">
+      <HintPath>packages\Syncfusion.AspNetMvc.Inputs.35.2.12\lib\net462\Syncfusion.AspNetMvc.Inputs.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.EJ2.DocumentEditor">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Syncfusion.EJ2.WordEditor.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.EJ2.DocumentEditor.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.EJ2.SpellChecker">
+      <HintPath>packages\Syncfusion.EJ2.SpellChecker.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.EJ2.SpellChecker.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Pdf.Base">
+      <HintPath>packages\Syncfusion.Pdf.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.Pdf.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocIO.Base">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Syncfusion.DocIO.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.DocIO.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.OfficeChartToImageConverter.WPF">
+      <HintPath>packages\Syncfusion.OfficeChartToImageConverter.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.OfficeChartToImageConverter.WPF.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.PdfToImageConverter.Base">
+      <HintPath>packages\Syncfusion.PdfToImageConverter.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.PdfToImageConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.DocToPDFConverter.Base">
+      <HintPath>packages\Syncfusion.DocToPdfConverter.AspNet.Mvc5.35.2.12\lib\net462\Syncfusion.DocToPDFConverter.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Compression.Base">
+      <HintPath>packages\Syncfusion.Compression.Base.35.2.12\lib\net462\Syncfusion.Compression.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.OfficeChart.Base">
+      <HintPath>packages\Syncfusion.OfficeChart.Base.35.2.12\lib\net462\Syncfusion.OfficeChart.Base.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Markdown">
+      <HintPath>packages\Syncfusion.Markdown.35.2.12\lib\net462\Syncfusion.Markdown.dll</HintPath>
+    </Reference>
+    <Reference Include="Syncfusion.Licensing">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Syncfusion.Licensing.35.2.12\lib\net462\Syncfusion.Licensing.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Formatting">
+      <HintPath>packages\Microsoft.AspNet.WebApi.Client.6.0.0\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Web.Http, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>packages\Microsoft.AspNet.WebApi.Core.5.3.0\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost">
+      <HintPath>packages\Microsoft.AspNet.WebApi.WebHost.5.3.0\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http"></Reference>
+    <Reference Include="System.Net.Http.WebRequest"></Reference>
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.Razor.3.2.9\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>packages\Microsoft.AspNet.WebPages.3.2.9\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\ScheduleHub.cs" />
+    <Compile Include="Controllers\DocumentEditor\AdvancedExportingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\AutoSaveController.cs" />
+    <Compile Include="Controllers\DocumentEditor\AutoShapesController.cs" />
+    <Compile Include="Controllers\DocumentEditor\BindUItoDocumentController.cs" />
+    <Compile Include="Controllers\DocumentEditor\BulletsAndNumberingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\CharacterFormattingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\ChartController.cs" />
+    <Compile Include="Controllers\DocumentEditor\ColorpickerCustomizationController.cs" />
+    <Compile Include="Controllers\DocumentEditor\CommentsController.cs" />
+    <Compile Include="Controllers\DocumentEditor\ContentNavigationController.cs" />
+    <Compile Include="Controllers\DocumentEditor\CompareDocumentsController.cs" />
+    <Compile Include="Controllers\DocumentEditor\CustomContextMenuController.cs" />
+    <Compile Include="Controllers\DocumentEditor\DefaultFunctionalitiesController.cs" />
+    <Compile Include="Controllers\DocumentEditor\DocumentListController.cs" />
+    <Compile Include="Controllers\DocumentEditor\DocumentProtectionController.cs" />
+    <Compile Include="Controllers\DocumentEditor\FormFieldsController.cs" />
+    <Compile Include="Controllers\DocumentEditor\HeadersAndFootersController.cs" />
+    <Compile Include="Controllers\DocumentEditor\HeadingNavigationController.cs" />
+    <Compile Include="Controllers\DocumentEditor\HyperlinksAndBookmarksController.cs" />
+    <Compile Include="Controllers\DocumentEditor\MailMergeController.cs" />
+    <Compile Include="Controllers\DocumentEditor\MultipleColumnsController.cs" />
+    <Compile Include="Controllers\DocumentEditor\NotesController.cs" />
+    <Compile Include="Controllers\DocumentEditor\ParagraphFormattingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\PrintController.cs" />
+    <Compile Include="Controllers\DocumentEditor\RibbonCustomizationController.cs" />
+    <Compile Include="Controllers\DocumentEditor\RightToLeftController.cs" />
+    <Compile Include="Controllers\DocumentEditor\RulerController.cs" />
+    <Compile Include="Controllers\DocumentEditor\SectionFormattingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\SpellCheckController.cs" />
+    <Compile Include="Controllers\DocumentEditor\StylesController.cs" />
+    <Compile Include="Controllers\DocumentEditor\TableFormattingController.cs" />
+    <Compile Include="Controllers\DocumentEditor\TableOfContentsController.cs" />
+    <Compile Include="Controllers\DocumentEditor\ToolbarCustomizationController.cs" />
+    <Compile Include="Controllers\DocumentEditor\TrackChangesController.cs" />
+    <Compile Include="Controllers\DocumentEditor\WebLayoutController.cs" />
+    <Compile Include="Controllers\DocumentEditor\InsertTemplatesController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Helpers\ViewsController.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Startup.cs" />
+    <Compile Include="webapi\DocumentEditor\DocumentEditorServiceController.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="App_Data\Africa.js" />
+    <Content Include="App_Data\Africa_Continent.js" />
+    <Content Include="App_Data\Australia.js" />
+    <Content Include="App_Data\California.js" />
+    <Content Include="App_Data\InternetUsers.js" />
+    <Content Include="App_Data\NavigationData.js" />
+    <Content Include="App_Data\OrderData.js" />
+    <Content Include="App_Data\customDict.dic" />
+    <Content Include="App_Data\en_US.aff" />
+    <Content Include="App_Data\en_US.dic" />
+    <Content Include="App_Data\customDict_es.dic" />
+    <Content Include="App_Data\es_US.aff" />
+    <Content Include="App_Data\es_US.dic" />
+    <Content Include="App_Data\spellcheck.json" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\images\Preview-label.svg" />
+    <Content Include="Content\images\ad-bg.png" />
+    <Content Include="Content\images\sb-icons\fonts\icons.eot" />
+    <Content Include="Content\images\sb-icons\fonts\icons.svg" />
+    <Content Include="Content\images\sb-icons\fonts\icons.ttf" />
+    <Content Include="Content\images\sb-icons\fonts\icons.woff" />
+    <Content Include="Content\images\sb-icons\Syncfusion-logo.svg" />
+    <Content Include="Content\images\sb-icons\Syncfusion-mobile-logo.svg" />
+    <Content Include="Scripts\locale\ar.json" />
+    <Content Include="Scripts\locale\de.json" />
+    <Content Include="Scripts\locale\en.json" />
+    <Content Include="Scripts\locale\fr-CH.json" />
+    <Content Include="Scripts\locale\zh.json" />
+    <Content Include="Scripts\cldr-data\main\ar\all.json" />
+    <Content Include="Scripts\cldr-data\main\ar\ca-gregorian.json" />
+    <Content Include="Scripts\cldr-data\main\ar\currencies.json" />
+    <Content Include="Scripts\cldr-data\main\ar\numbers.json" />
+    <Content Include="Scripts\cldr-data\main\ar\timeZoneNames.json" />
+    <Content Include="Scripts\cldr-data\main\de\all.json" />
+    <Content Include="Scripts\cldr-data\main\de\ca-gregorian.json" />
+    <Content Include="Scripts\cldr-data\main\de\currencies.json" />
+    <Content Include="Scripts\cldr-data\main\de\numbers.json" />
+    <Content Include="Scripts\cldr-data\main\de\timeZoneNames.json" />
+    <Content Include="Scripts\cldr-data\main\en\all.json" />
+    <Content Include="Scripts\cldr-data\main\fr-CH\all.json" />
+    <Content Include="Scripts\cldr-data\main\he\ca-gregorian.json" />
+    <Content Include="Scripts\cldr-data\main\he\currencies.json" />
+    <Content Include="Scripts\cldr-data\main\he\numbers.json" />
+    <Content Include="Scripts\cldr-data\main\he\timeZoneNames.json" />
+    <Content Include="Scripts\cldr-data\main\vi\ca-gregorian.json" />
+    <Content Include="Scripts\cldr-data\main\vi\currencies.json" />
+    <Content Include="Scripts\cldr-data\main\vi\numbers.json" />
+    <Content Include="Scripts\cldr-data\main\vi\timeZoneNames.json" />
+    <Content Include="Scripts\cldr-data\main\zh\all.json" />
+    <Content Include="Scripts\cldr-data\main\zh\ca-gregorian.json" />
+    <Content Include="Scripts\cldr-data\main\zh\currencies.json" />
+    <Content Include="Scripts\cldr-data\main\zh\numbers.json" />
+    <Content Include="Scripts\cldr-data\main\zh\timeZoneNames.json" />
+    <Content Include="Scripts\cldr-data\supplemental\currencyData.json" />
+    <Content Include="Scripts\cldr-data\supplemental\numberingSystems.json" />
+    <Content Include="Content\styles\bootstrap.css" />
+    <Content Include="Content\styles\bootstrap.min.css" />
+    <Content Include="Content\styles\bootstrap4.css" />
+    <Content Include="Content\styles\bootstrap5.css" />
+    <Content Include="Content\styles\bootstrap4.scss" />
+    <Content Include="Content\styles\DocumentEditor\default.css" />
+    <Content Include="Content\styles\Grid\demo.html" />
+    <Content Include="Content\styles\Grid\Fonts\Grid control Font.eot" />
+    <Content Include="Content\styles\Grid\Fonts\Grid control Font.svg" />
+    <Content Include="Content\styles\Grid\Fonts\Grid control Font.ttf" />
+    <Content Include="Content\styles\Grid\Fonts\Grid control Font.woff" />
+    <Content Include="Content\styles\Grid\style.css" />
+    <Content Include="Content\styles\highcontrast.css" />
+    <Content Include="Content\styles\highlight.css" />
+    <Content Include="Content\styles\images\New.png" />
+    <Content Include="Content\styles\images\Preview.png" />
+    <Content Include="Content\styles\images\Updated.png" />
+    <Content Include="Content\styles\material.css" />
+    <Content Include="Content\styles\material3.css" />
+    <Content Include="Content\styles\roboto.css" />
+    <Content Include="Content\styles\tailwind.css" />
+    <Content Include="Content\styles\fluent.css" />
+    <Content Include="Content\styles\fluent2.css" />
+    <Content Include="Content\styles\fluent2-dark.css" />
+    <Content Include="Content\styles\fluent2-highcontrast.css" />
+    <Content Include="Content\styles\material-dark.css" />
+    <Content Include="Content\styles\material3-dark.css" />
+    <Content Include="Content\styles\fluent-dark.css" />
+    <Content Include="Content\styles\bootstrap-dark.css" />
+    <Content Include="Content\styles\tailwind-dark.css" />
+    <Content Include="Content\styles\bootstrap5-dark.css" />
+    <Content Include="Content\styles\bootstrap5.3.css" />
+    <Content Include="Content\styles\bootstrap5.3-dark.css" />
+    <Content Include="Content\styles\tailwind3.css" />
+    <Content Include="Content\styles\tailwind3-dark.css" />
+    <Content Include="Content\styles\bootstrap.scss" />
+    <Content Include="Content\styles\fabric.scss" />
+    <Content Include="Content\styles\material.scss" />
+    <Content Include="Controllers\**" />
+    <EmbeddedResource Include="favicon.ico">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="NuGet.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <Content Include="App_Data\WorldMap.json" />
+    <Content Include="App_Data\universitydata.json" />
+    <Content Include="Scripts\bluebird.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\crossroads.js" />
+    <Content Include="Scripts\data-service.js" />
+    <Content Include="Scripts\datasource.js" />
+    <Content Include="Scripts\ej2.min.js" />
+    <Content Include="Scripts\elasticlunr.min.js" />
+    <Content Include="Scripts\financial-data.js" />
+    <Content Include="Scripts\fuse.min.js" />
+    <Content Include="Scripts\hasher.min.js" />
+    <Content Include="Scripts\highlight.min.js" />
+    <Content Include="Scripts\index.js" />
+    <Content Include="Scripts\axe-integration.js" />
+    <Content Include="Scripts\axe.min.js" />
+    <Content Include="Scripts\jquery-3.5.1.min.js" />
+    <Content Include="Scripts\jquery.signalR-2.4.1.min.js" />
+    <Content Include="Scripts\js-signals.min.js" />
+    <Content Include="Scripts\locale-string.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\PenisularLocation.js" />
+    <Content Include="Scripts\samplelist.js" />
+    <Content Include="Scripts\sampleOrder.json" />
+    <Content Include="Scripts\search-index.js" />
+    <Content Include="Scripts\SpreadsheetImage.txt" />
+    <Content Include="Scripts\stock-chart-data.js" />
+    <Content Include="Scripts\Texas.js" />
+    <Content Include="Scripts\theme-color.js" />
+    <Content Include="Scripts\trackball-data.js" />
+    <Content Include="Scripts\DocumentEditor\default-properties.js" />
+    <Content Include="Scripts\DocumentEditor\data-bullets-and-numbering.json" />
+    <Content Include="Scripts\DocumentEditor\data-character-formatting.json" />
+    <Content Include="Scripts\DocumentEditor\data-default.json" />
+    <Content Include="Scripts\DocumentEditor\data-bindui-to-document.json" />
+    <Content Include="Scripts\DocumentEditor\data-shapes.json" />
+    <Content Include="Scripts\DocumentEditor\data-headers-and-footers.json" />
+    <Content Include="Scripts\DocumentEditor\data-links-and-bookmarks.json" />
+    <Content Include="Scripts\DocumentEditor\data-paragraph-formatting.json" />
+    <Content Include="Scripts\DocumentEditor\data-print.json" />
+    <Content Include="Scripts\DocumentEditor\data-right-to-left.json" />
+    <Content Include="Scripts\DocumentEditor\data-section-formatting.json" />
+    <Content Include="Scripts\DocumentEditor\data-styles.json" />
+    <Content Include="Scripts\DocumentEditor\data-table-formatting.json" />
+    <Content Include="Scripts\DocumentEditor\data-table-of-contents.json" />
+    <Content Include="Scripts\DocumentEditor\data-chart.json" />
+    <Content Include="Scripts\DocumentEditor\data-document-protection.json" />
+    <Content Include="Scripts\DocumentEditor\data-comments.json" />
+    <Content Include="Scripts\DocumentEditor\data-FormFields.json" />
+    <Content Include="Scripts\DocumentEditor\data-TrackChanges.json" />
+    <Content Include="Scripts\DocumentEditor\data-mailmerge.json" />
+    <Content Include="Scripts\DocumentEditor\data-notes.json" />
+    <Content Include="Scripts\DocumentEditor\data-spellcheck.json" />
+    <Content Include="Scripts\DocumentEditor\data-WebLayout.json" />
+    <Content Include="Scripts\DocumentEditor\data-contentnavigation.json" />
+    <Content Include="Scripts\DocumentEditor\data-multiple-columns.json" />
+    <Content Include="Scripts\DocumentEditor\data-original-document.json" />
+    <Content Include="Scripts\DocumentEditor\data-revised-document.json" />
+    <Content Include="Scripts\DocumentEditor\data-insert-templates.json" />
+    <None Include="Scripts\_references.js" />
+    <Content Include="SyncfusionLicense.txt" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\DocumentEditor\BulletsAndNumbering.cshtml" />
+    <Content Include="Views\DocumentEditor\CharacterFormatting.cshtml" />
+    <Content Include="Views\DocumentEditor\ToolbarCustomization.cshtml" />
+    <Content Include="Views\DocumentEditor\CompareDocuments.cshtml" />
+    <Content Include="Views\DocumentEditor\DefaultFunctionalities.cshtml" />
+    <Content Include="Views\DocumentEditor\HeadersAndFooters.cshtml" />
+    <Content Include="Views\DocumentEditor\HyperlinksAndBookmarks.cshtml" />
+    <Content Include="Views\DocumentEditor\ParagraphFormatting.cshtml" />
+    <Content Include="Views\DocumentEditor\Print.cshtml" />
+    <Content Include="Views\DocumentEditor\SectionFormatting.cshtml" />
+    <Content Include="Views\DocumentEditor\Styles.cshtml" />
+    <Content Include="Views\DocumentEditor\TableFormatting.cshtml" />
+    <Content Include="Views\DocumentEditor\TableOfContents.cshtml" />
+    <Content Include="Views\DocumentEditor\Index.cshtml" />
+    <Content Include="Views\DocumentEditor\RightToLeft.cshtml" />
+    <Content Include="Views\DocumentEditor\WebLayout.cshtml" />
+    <Content Include="Views\DocumentEditor\MultipleColumns.cshtml" />
+    <Content Include="Views\DocumentEditor\Ruler.cshtml" />
+    <Content Include="Views\DocumentEditor\DocumentList.cshtml" />
+    <Content Include="Views\DocumentEditor\AdvancedExporting.cshtml" />
+    <Content Include="Views\DocumentEditor\ColorpickerCustomization.cshtml" />
+    <Content Include="Views\DocumentEditor\HeadingNavigation.cshtml" />
+    <Content Include="Views\DocumentEditor\RibbonCustomization.cshtml" />
+    <Content Include="Views\DocumentEditor\SpellCheck.cshtml" />
+    <Content Include="Views\DocumentEditor\CustomContextMenu.cshtml" />
+    <Content Include="Views\DocumentEditor\Chart.cshtml" />
+    <Content Include="Views\DocumentEditor\AutoSave.cshtml" />
+    <Content Include="Views\DocumentEditor\BindUItoDocument.cshtml" />
+    <Content Include="Views\DocumentEditor\AutoShapes.cshtml" />
+    <Content Include="Views\DocumentEditor\DocumentProtection.cshtml" />
+    <Content Include="Views\DocumentEditor\FormFields.cshtml" />
+    <Content Include="Views\DocumentEditor\TrackChanges.cshtml" />
+    <Content Include="Views\DocumentEditor\MailMerge.cshtml" />
+    <Content Include="Views\DocumentEditor\Notes.cshtml" />
+    <Content Include="Views\DocumentEditor\Comments.cshtml" />
+    <Content Include="Views\DocumentEditor\ContentNavigation.cshtml" />
+    <Content Include="Views\DocumentEditor\InsertTemplates.cshtml" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Models\Northwind.dbml.layout">
+      <DependentUpon>Northwind.dbml</DependentUpon>
+    </None>
+    <!-- <Content Include="Views\Word\TableStyles.cshtml" /> -->
+    <!--<Content Include="Views\Excel\ExternalConnection.cshtml" /> -->
+    <Content Include="Scripts\ej2.min.js.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Controllers\ScheduleHub.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="packages.config">
+      <SubType>Designer</SubType>
+    </Content>
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{3259AA49-8AA1-44D3-9025-A0B520596A8C}" />
+  </ItemGroup>
+  <ItemGroup />
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>False</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>54079</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:54079/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl></CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>
