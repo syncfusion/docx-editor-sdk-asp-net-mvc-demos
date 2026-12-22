@@ -1,0 +1,485 @@
+@using Syncfusion.EJ2
+@section ControlsSection{
+    <div class="col-lg-9 control-section">
+        <div id='documenteditor_titlebar' class="e-de-ctn-title"></div>
+          <div style="display:block; height: calc(100vh - 230px);">
+              
+        @Html.EJS().DocumentEditorContainer("container").EnableToolbar(true).ToolbarMode(Syncfusion.EJ2.DocumentEditor.ToolbarMode.Ribbon).Height("100%").Render()
+        </div>
+    </div>
+    <div class="col-lg-3 property-section">
+        <div class="content-wrapper">
+            <div class="heading-section">
+                <h5><b>Customize Ribbon</b></h5>
+            </div>
+            <div class="content-wrapper">
+                @Html.EJS().CheckBox("showHomeTab").Label("Show/Hide Home Tab").Checked(true).Render()
+            </div>
+            <div class="content-wrapper">
+                @Html.EJS().CheckBox("showClipboard").Label("Show/Hide Clipboard Group").Checked(true).Render()
+            </div>
+            <div class="content-wrapper">
+                @Html.EJS().CheckBox("showItem").Label("Show/Hide Bold & Italic Items").Checked(true).Render()
+            </div>
+            <div class="content-wrapper">
+                @Html.EJS().CheckBox("enableItem").Label("Enable/Disable Underline Item").Checked(true).Render()
+            </div>
+        </div>
+    </div>
+}
+@section ActionDescription{
+    <div id="action-description">
+        <p>The Microsoft Word-style Ribbon UI in the Document Editor provides a high level of customization, allowing you to adapt the built-in tabs, groups, and commands to fit your application's unique requirements. This example demonstrates how to customize the ribbon in the Document Editor by showing or hiding tabs, groups, and items.</p>
+    </div>
+}
+@section Description{
+    <div id="description">
+        <p>The Document Editor Ribbon UI allows you to:</p>
+         <p><strong>Key Features</strong></p>
+        <ul>
+            <li>Personalize built-in tabs, groups, and items</li>
+            <li>Modify predefined file menu options</li>
+            <li>Add a customized backstage menu (automatically hides the default file menu)</li>
+            <li>Show/hide existing ribbon tabs like Home tab or Insert tab</li>
+            <li>Show/hide existing groups and items within groups</li>
+            <li>Enable/disable specific items in groups</li>
+            <li>Create new custom tabs, groups within existing tabs, and items within existing groups</li>
+        </ul>
+       
+
+
+<p><strong>Documentation Links</strong></p>
+          <ul>
+             <li>
+                <p style="display: block">
+                   <a target="_blank" href="https://help.syncfusion.com/document-processing/word/word-processor/asp-net-mvc/ribbon/">Ribbon Customization</a>
+                </p>
+            </li>
+            <li>
+                <p style="display: block">
+                   <a target="_blank"  href="https://help.syncfusion.com/cr/aspnetmvc-js2/Syncfusion.EJ2.DocumentEditor.DocumentEditor.html" >API Reference</a>
+                </p>
+            </li>
+        </ul>
+
+         <p>Looking for the full ASP.NET MVC DOCX Editor component overview, features, pricing, and documentation? Visit the
+     <a target="_blank" href="https://www.syncfusion.com/docx-editor-sdk/asp-net-mvc-docx-editor">ASP.NET MVC DOCX Editor</a>
+    </p>
+    </div>
+}
+@section Scripts{
+    <script>
+var FONTS_BASE_URL = 'https://document.syncfusion.com/content/document-editor-resources/Fonts/';
+var FONT_FILES = [
+   'Aptos.ttf',
+   'Aptos-Black.ttf',
+   'Aptos-Black-Italic.ttf',
+   'Aptos-Bold.ttf',
+   'Aptos-Bold-Italic.ttf',
+   'Aptos-Display.ttf',
+   'Aptos-Display-Bold.ttf',
+   'Aptos-Display-Bold-Italic.ttf',
+   'Aptos-Display-Italic.ttf',
+   'Aptos-ExtraBold.ttf',
+   'Aptos-ExtraBold-Italic.ttf',
+   'Aptos-Italic.ttf',
+   'Aptos-Light.ttf',
+   'Aptos-Light-Italic.ttf',
+   'Aptos-Mono.ttf',
+   'Aptos-Mono-Bold.ttf',
+   'Aptos-Mono-Bold-Italic.ttf',
+   'Aptos-Mono-Italic.ttf',
+   'Aptos-Narrow.ttf',
+   'Aptos-Narrow-Bold.ttf',
+   'Aptos-Narrow-Bold-Italic.ttf',
+   'Aptos-Narrow-Italic.ttf',
+   'Aptos-SemiBold.ttf',
+   'Aptos-SemiBold-Italic.ttf',
+   'Aptos-Serif.ttf',
+   'Aptos-Serif-Bold.ttf',
+   'Aptos-Serif-Bold-Italic.ttf',
+   'Aptos-Serif-Italic.ttf',
+   'arial.ttf',
+   'arialbd.ttf',
+   'arialbi.ttf',
+   'ariali.ttf',
+   'Batang-Regular.ttf',
+   'BKANT.TTF',
+   'calibri.ttf',
+   'calibrib.ttf',
+   'calibrii.ttf',
+   'calibril.ttf',
+   'calibrili.ttf',
+   'calibriz.ttf',
+   'cambriab.ttf',
+   'cambriai.ttf',
+   'cambriaz.ttf',
+   'comic.ttf',
+   'comicbd.ttf',
+   'comici.ttf',
+   'comicz.ttf',
+   'micross.ttf',
+   'MTCORSVA.TTF',
+   'segoeui.ttf',
+   'segoeuib.ttf',
+   'segoeuii.ttf',
+   'segoeuil.ttf',
+   'segoeuisl.ttf',
+   'segoeuiz.ttf',
+   'symbol.ttf',
+   'times.ttf',
+   'timesbd.ttf',
+   'timesbi.ttf',
+   'timesi.ttf',
+   'verdana.ttf',
+   'verdanab.ttf',
+   'verdanai.ttf',
+   'verdanaz.ttf',
+   'wingding.ttf'
+];
+async function fontToBase64(fontPath) {
+    try {
+        var response = await fetch(fontPath);
+        if (!response.ok) {
+            console.warn('Font fetch failed:', fontPath, response.status);
+            return null;
+        }
+        var blob = await response.blob();
+        return await new Promise(function (resolve, reject) {
+            var reader = new FileReader();
+            reader.onloadend = function () {
+                var result = reader.result;
+                if (!result || result.indexOf(',') < 0) {
+                    resolve(null);
+                    return;
+                }
+                resolve(result.split(',')[1]);
+            };
+            reader.onerror = reject;
+            reader.readAsDataURL(blob);
+        });
+    } catch (e) {
+        console.warn('Font load error:', fontPath, e);
+        return null;
+    }
+}
+async function loadFonts() {
+    var concurrency = 8;
+    var base64Fonts = [];
+    var index = 0;
+    async function worker() {
+        while (index < FONT_FILES.length) {
+            var current = index++;
+            var fileName = FONT_FILES[current];
+            var base64 = await fontToBase64(FONTS_BASE_URL + fileName);
+            if (base64) {
+                base64Fonts.push(base64);
+            }
+        }
+    }
+    var workers = [];
+    for (var i = 0; i < concurrency; i++) {
+        workers.push(worker());
+    }
+    await Promise.all(workers);
+    ej.fileutils.FontManager.registerFonts(base64Fonts);
+    console.log('Registered fonts (' + ej.fileutils.FontManager.registeredFontNames().length + '):', ej.fileutils.FontManager.registeredFontNames());
+}
+        // Inject the Ribbon module
+        ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
+        var documenteditor;
+        var container;
+        
+        window.addEventListener("beforeunload", function onbeforeunload() {
+            return 'Want to save your changes?';
+        });
+        
+        ej.documenteditor.DocumentEditorContainer.Inject(ej.documenteditor.Toolbar, ej.documenteditor.Ribbon);
+
+document.addEventListener('DOMContentLoaded', function () {
+            loadFonts(); //Register the available fonts.
+            var documenteditorElement = document.getElementById("container");
+            container = documenteditorElement.ej2_instances[0];
+            container.ribbonLayout = 'Classic';
+            container.toolbarMode = 'Ribbon';
+            container.documentEditorSettings.showRuler = true;
+            documenteditor = container.documentEditor;
+            container.serviceUrl = window.baseurl + 'api/documenteditorservice/';
+            documenteditor.serviceUrl = window.baseurl + 'api/documenteditorservice/';
+            
+            var ajax = new ej.base.Ajax("@Url.Content("~/scripts/documenteditor/data-default.json")", 'GET', true);
+            ajax.send().then();
+            ajax.onSuccess = function (data) {
+                documenteditor.open(data);
+                documenteditor.documentName = 'Ribbon Customization';
+                updateDocumentTitle();
+            };
+            
+            titleBarDiv = document.getElementById('documenteditor_titlebar');
+            initComponentAndWireEvent();
+showButtons(false);
+            showButtons(false);
+            var exportItem = {
+                text: 'Export',
+                id: 'custom_item',
+                iconCss: 'e-icons e-export',
+                items: [
+                    { id: 'sfdt', text: 'Syncfusion Document Text (*.sfdt)' },
+                    { id: 'docx', text: 'Word Document (*.docx)' },
+                    { id: 'dotx', text: 'Word Template (*.dotx)' },
+                    { id: 'text', text: 'Plain Text (*.txt)' },
+                    { id: 'pdf', text: 'PDF (*.pdf)' },
+                    { id: 'html', text: 'HyperText Markup Language (*.html)' },
+                    { id: 'rtf', text: 'Rich Text Format (*.rtf)' },
+                    { id: 'md', text: 'Markdown (*.md)' },
+                    { id: 'odt', text: 'OpenDocument Text (*.odt)' },
+                    { id: 'wordml', text: 'Word XML Document (*.xml)' },
+                ],
+            };
+            container.fileMenuItems = ['New', 'Open', exportItem, 'Print'];
+            container.fileMenuItemClick = function (args) {
+                if (args.item.id) {
+                    var value = args.item.id;
+                    var sampleName = container.documentEditor.documentName === '' ? 'sample' : container.documentEditor.documentName;
+                    switch (value) {
+                        case 'docx':
+                            container.documentEditor.save(sampleName, 'Docx');
+                            break;
+                        case 'sfdt':
+                            container.documentEditor.save(sampleName, 'Sfdt');
+                            break;
+                        case 'text':
+                            container.documentEditor.save(sampleName, 'Txt');
+                            break;
+                        case 'dotx':
+                            container.documentEditor.save(sampleName, 'Dotx');
+                            break;
+                        case 'pdf':
+                            container.documentEditor.exportAsPdf(sampleName);
+                            break;
+                        case 'html':
+                            saveFormat('Html');
+                            break;
+                        case 'odt':
+                            saveFormat('Odt');
+                            break;
+                        case 'md':
+                            saveFormat('Md');
+                            break;
+                        case 'rtf':
+                            saveFormat('Rtf');
+                            break;
+                        case 'wordml':
+                            saveFormat('Xml');
+                            break;
+                    }
+                }
+            };
+            container.dataBind();
+
+            container.documentChange = function () {
+                updateDocumentTitle();
+                documenteditor.focusIn();
+            };
+            
+            // Event binding for Home tab visibility toggle
+            var showHomeTabElement = document.getElementById("showHomeTab");
+            if (showHomeTabElement && showHomeTabElement.ej2_instances[0]) {
+                showHomeTabElement.ej2_instances[0].change = function (args) {
+                    container.ribbon.showTab('Home', args.checked);
+                };
+            }
+            
+            // Event binding for Clipboard group visibility toggle
+            var showClipboardElement = document.getElementById("showClipboard");
+            if (showClipboardElement && showClipboardElement.ej2_instances[0]) {
+                showClipboardElement.ej2_instances[0].change = function (args) {
+                    container.ribbon.showGroup({ tabId: 'Home', index: 1 }, args.checked);
+                };
+            }
+            
+            // Event binding for Bold & Italic items visibility
+            var showItemElement = document.getElementById("showItem");
+            if (showItemElement && showItemElement.ej2_instances[0]) {
+                showItemElement.ej2_instances[0].change = function (args) {
+                    container.ribbon.showItems({ tabId: 'Home', groupIndex: 2, itemIndexes: [5, 6] }, args.checked);
+                };
+            }
+            
+            // Event binding for Underline item enable/disable
+            var enableItemElement = document.getElementById("enableItem");
+            if (enableItemElement && enableItemElement.ej2_instances[0]) {
+                enableItemElement.ej2_instances[0].change = function (args) {
+                    container.ribbon.enableItems({ tabId: 'Home', groupIndex: 2, itemIndexes: [7] }, args.checked);
+                };
+            }
+        });
+
+    function saveFormat(type) {
+        var spinTarget = document.getElementById('container');
+        ej.popups.createSpinner({
+            target: spinTarget
+        });
+        ej.popups.showSpinner(spinTarget);
+        var container = document.getElementById("container").ej2_instances[0];
+        var format = type;
+        var url = window.baseurl + 'api/documenteditorservice/Export';
+        var http = new XMLHttpRequest();
+        http.open('POST', url);
+        http.setRequestHeader('Content-Type', 'application/json;charset=UTF-8');
+        var sfdt = {
+            Content: container.documentEditor.serialize(),
+            Filename: container.documentEditor.documentName,
+            Format: '.' + format
+        };
+        http.onload = function () {
+            if (http.status === 200) {
+                var responseData = http.response;
+                var downloadLink = document.createElement('a');
+                downloadLink.href = responseData;
+                downloadLink.download = container.documentEditor.documentName + '.' + (format).toLowerCase();
+                document.body.appendChild(downloadLink);
+                ej.popups.hideSpinner(spinTarget);
+                downloadLink.click();
+                document.body.removeChild(downloadLink);
+            }
+            else {
+                console.error('Request failed with status:', http.status);
+                ej.popups.hideSpinner(spinTarget);
+            }
+        };
+        http.send(JSON.stringify(sfdt));
+    }
+    </script>
+}
+
+@section Meta{
+    <meta name="description" content="This example demonstrates the Ribbon Customization in ASP.NET MVC DocumentEditor control. Explore here for more details."/>
+}
+
+@section Title{
+    <title>ASP.NET MVC DocumentEditor Ribbon Customization Example - Syncfusion Demos </title> 
+}
+
+@section Header{
+    <h1 class='sb-sample-text'>Example of Ribbon Customization in ASP.NET MVC DocumentEditor Control</h1>
+}
+
+<style>
+    .flex-container {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+    }
+    
+    .render-mode-info {
+        background: none;
+        border: none;
+        padding-left: 0px;
+    }
+    
+    .render-mode-info .render-mode-info-icon {
+        height: 16px;
+        width: 16px;
+    }
+    
+    .switchLabel {
+        font-family: "Segoe UI", "GeezaPro", "DejaVu Serif", sans-serif;        
+        font-weight: 400;
+        line-height: 20px;
+        letter-spacing: 0.24px;
+        text-align: right;
+        font-size: 14px;
+        margin-bottom: 0px;
+    }
+    
+    .render-mode-info .render-mode-info-icon::before {
+        line-height: normal;
+    }
+    
+    .buttonSwitch {
+        Width: 40px;
+        Height: 24px;
+    }
+    
+    .flex-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.render-mode-info {
+    background: none;
+    border: none;
+    padding-left: 0px;
+}
+
+.render-mode-info .render-mode-info-icon {
+    height: 16px;
+    width: 16px;
+}
+
+.switchLabel {
+    font-family: "Segoe UI", "GeezaPro", "DejaVu Serif", sans-serif;        
+    font-weight: 400;
+    line-height: 20px;
+    letter-spacing: 0.24px;
+    text-align: right;
+    font-size: 14px;
+    margin-bottom: 0px;
+}
+
+.render-mode-info .render-mode-info-icon::before {
+    line-height: normal;
+}
+
+.buttonSwitch {
+    Width: 40px;
+    Height: 24px;
+}
+
+    #documenteditor_titlebar {
+        border-bottom: 1px solid #2B3481;
+        height: 36px;
+        line-height: 26px;
+        width: 100%;
+        font-size: 12px;
+        padding-left: 15px;
+        padding-right: 10px;
+        font-family: inherit;
+    }
+    
+    #documenteditor_title_contentEditor {
+        height: 26px;
+        max-width: 85%;
+        width: auto;
+        overflow: hidden;
+        display: inline-block;
+        padding-left: 4px;
+        padding-right: 4px;
+        margin: 5px;
+    }
+    
+    .single-line {
+        cursor: text !important;
+        outline: none;
+    }
+    
+    .heading-section {
+        padding-bottom: 20px;
+        padding-top: 20px;
+    }
+    
+    .single-line:hover {
+        border-color: #e4e4e4 !important;
+    }
+    
+    [contenteditable="true"].single-line {
+        white-space: nowrap;
+        border-color: #e4e4e4 !important;
+    }
+    
+    .content-wrapper {
+        margin-bottom: 10px;
+    }
+</style>
